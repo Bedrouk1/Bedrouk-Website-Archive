@@ -308,6 +308,11 @@ html[dir=rtl] .shop-cost{justify-content:flex-start}
 .shop-item.market-card{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;min-height:0;padding:0;overflow:hidden;border-radius:16px;border:1px solid #b99a5c66;background:linear-gradient(160deg,#24383b,#14252b 72%);box-shadow:0 6px 18px #0005,inset 0 1px #fff2;animation:shopCardIn .25s ease both}
 .shop-item.market-card:hover{border-color:#f0d28b;background:linear-gradient(160deg,#304448,#172a30)}.shop-item.market-card.selected{border-color:#f2c56d;box-shadow:0 0 0 1px #e8bb5b55,0 8px 22px #0006}
 .market-art{position:relative;width:100%;height:112px;min-height:112px;border:0;border-radius:0;background:#203d43;overflow:hidden;box-shadow:none;color:inherit}.market-art svg{width:100%;height:100%;display:block}
+/* User-provided ECHO artwork atlas: 4 columns × 3 rows */
+.echo-art{display:block;position:absolute;inset:0;background-image:url('assets/echo-shop-art.webp');background-repeat:no-repeat;background-size:400% 300%;background-color:#06251f}
+.echo-art-house{background-position:0 0}.echo-art-farm{background-position:33.333% 0}.echo-art-storehouse{background-position:66.667% 0}.echo-art-workshop{background-position:100% 0}
+.echo-art-camp{background-position:0 50%}.echo-art-lantern{background-position:33.333% 50%}.echo-art-flowerbed{background-position:66.667% 50%}.echo-art-shrine{background-position:100% 50%}
+.echo-art-food{background-position:0 100%}.echo-art-wood{background-position:33.333% 100%}.echo-art-stone{background-position:66.667% 100%}.echo-art-gold{background-position:100% 100%}
 .market-owned{position:absolute;top:8px;inset-inline-start:8px;padding:4px 8px;border-radius:20px;border:1px solid #f1d28c77;background:#101b20d9;color:#ffe5a7;font-size:9px;font-weight:900;box-shadow:0 2px 8px #0006}
 .market-copy{padding:10px 11px 3px}.market-copy strong{font:700 15px Georgia,serif;color:#fff0d0;margin-bottom:5px}.market-copy small{font-size:10px;line-height:1.4;color:#b8c9c1;min-height:28px}
 .market-side{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding:8px 10px 10px;margin-top:auto}
@@ -1036,12 +1041,12 @@ function echoRenderResources(){
  const symbols={food:'✿',wood:'▤',stone:'◇'};
  for(const res of ['food','wood','stone']){
   const q=echoPrice(res),card=document.createElement('article');card.className='market-resource-card';
-  const art=document.createElement('div');art.className='resource-art';art.textContent=symbols[res];
+  const art=document.createElement('div');art.className='resource-art echo-resource-art';art.appendChild(Object.assign(document.createElement('span'),{className:'echo-art echo-art-'+res,role:'img','aria-label':tr(echoResourceName(res))}));
   const main=document.createElement('div');main.className='resource-main';
   const name=document.createElement('strong');name.textContent=tr(echoResourceName(res));
   const stock=document.createElement('div');stock.className='resource-stock';stock.textContent=tr('Your stock: {n}',{n:fd(state[res])});
   const prices=document.createElement('div');prices.className='resource-prices';
-  for(const [label,value] of [['Buy price',q.buy],['Sell price',q.sell]]){const span=document.createElement('span');span.textContent=tr(label)+' ';const b=document.createElement('b');b.textContent=fd(value);span.appendChild(b);prices.appendChild(span)}
+  for(const [label,value] of [['Buy price',q.buy],['Sell price',q.sell]]){const span=document.createElement('span');span.textContent=tr(label)+' ◈ ';const b=document.createElement('b');b.textContent=fd(value);span.appendChild(b);prices.appendChild(span)}
   main.append(name,stock,prices);const actions=document.createElement('div');actions.className='market-actions';
   for(const mode of ['buy','sell'])for(const qty of [5,10]){
    const p=echoTradeCheck(mode,res,qty,state),button=document.createElement('button');button.type='button';button.className='market-action '+mode;button.dataset.marketAction='trade';button.dataset.mode=mode;button.dataset.resource=res;button.dataset.amount=qty;button.textContent=tr(mode==='buy'?'Buy {n}':'Sell {n}',{n:fd(qty)});button.disabled=!p.ok;actions.appendChild(button);
@@ -1056,12 +1061,12 @@ function echoRenderDecorations(){
  const target=document.createElement('div');target.className='decoration-target';target.textContent=echoDecorationValid(state.selected)?tr('Select an empty meadow, then choose a decoration.'):tr('Choose an empty meadow');items.appendChild(target);
  for(const [type,item] of Object.entries(ECHO_DECOR)){
   const card=document.createElement('article');card.className='shop-item market-card';
-  const art=document.createElement('div');art.className='shop-art market-art';art.innerHTML='<div class="resource-art">'+item.icon+'</div>';
+  const art=document.createElement('div');art.className='shop-art market-art';art.appendChild(Object.assign(document.createElement('span'),{className:'echo-art echo-art-'+type,role:'img','aria-label':tr(item.name)}));
   const copy=document.createElement('div');copy.className='shop-copy market-copy';
   const name=document.createElement('strong');name.textContent=tr(item.name);const desc=document.createElement('small');desc.textContent=tr(item.desc);copy.append(name,desc);
   const side=document.createElement('div');side.className='shop-side market-side';
   const price=document.createElement('div');price.className='shop-cost market-cost';price.textContent=fd(item.price)+' ◈';
-  const button=document.createElement('button');button.type='button';button.className='shop-buy market-buy';button.dataset.marketAction='decoration';button.dataset.type=type;button.textContent=tr('Place decoration');button.disabled=!echoDecorationValid(state.selected)||state.gold<item.price;
+  const button=document.createElement('button');button.type='button';button.className='shop-buy market-buy';button.dataset.marketAction='decoration';button.dataset.type=type;button.textContent=tr(state.gold<item.price?'Not enough gold':echoDecorationValid(state.selected)?'Place decoration':'Select land');button.disabled=state.gold<item.price;
   side.append(price,button);card.append(art,copy,side);items.appendChild(card);
  }
  document.getElementById('shopFootnote').textContent=tr('Decorations lift hope at the end of the day.');
