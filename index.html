@@ -1045,7 +1045,7 @@ function echoRenderResources(){
   const name=document.createElement('strong');name.textContent=tr(echoResourceName(res));
   const stock=document.createElement('div');stock.className='resource-stock';stock.textContent=tr('Your stock: {n}',{n:fd(state[res])});
   const prices=document.createElement('div');prices.className='resource-prices';
-  for(const [label,value] of [['Buy price',q.buy],['Sell price',q.sell]]){const span=document.createElement('span');span.textContent=tr(label)+' ';const b=document.createElement('b');b.textContent=fd(value);span.appendChild(b);prices.appendChild(span)}
+  for(const [label,value] of [['Buy price',q.buy],['Sell price',q.sell]]){const span=document.createElement('span');span.textContent=tr(label)+' ◈ ';const b=document.createElement('b');b.textContent=fd(value);span.appendChild(b);prices.appendChild(span)}
   main.append(name,stock,prices);const actions=document.createElement('div');actions.className='market-actions';
   for(const mode of ['buy','sell'])for(const qty of [5,10]){
    const p=echoTradeCheck(mode,res,qty,state),button=document.createElement('button');button.type='button';button.className='market-action '+mode;button.dataset.marketAction='trade';button.dataset.mode=mode;button.dataset.resource=res;button.dataset.amount=qty;button.textContent=tr(mode==='buy'?'Buy {n}':'Sell {n}',{n:fd(qty)});button.disabled=!p.ok;actions.appendChild(button);
@@ -1065,7 +1065,7 @@ function echoRenderDecorations(){
   const name=document.createElement('strong');name.textContent=tr(item.name);const desc=document.createElement('small');desc.textContent=tr(item.desc);copy.append(name,desc);
   const side=document.createElement('div');side.className='shop-side market-side';
   const price=document.createElement('div');price.className='shop-cost market-cost';price.textContent=fd(item.price)+' ◈';
-  const button=document.createElement('button');button.type='button';button.className='shop-buy market-buy';button.dataset.marketAction='decoration';button.dataset.type=type;button.textContent=tr('Place decoration');button.disabled=!echoDecorationValid(state.selected)||state.gold<item.price;
+  const button=document.createElement('button');button.type='button';button.className='shop-buy market-buy';button.dataset.marketAction='decoration';button.dataset.type=type;button.textContent=tr(state.gold<item.price?'Not enough gold':echoDecorationValid(state.selected)?'Place decoration':'Select land');button.disabled=state.gold<item.price;
   side.append(price,button);card.append(art,copy,side);items.appendChild(card);
  }
  document.getElementById('shopFootnote').textContent=tr('Decorations lift hope at the end of the day.');
