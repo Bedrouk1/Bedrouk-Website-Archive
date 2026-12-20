@@ -308,6 +308,15 @@ html[dir=rtl] .shop-cost{justify-content:flex-start}
 .shop-item.market-card{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;min-height:0;padding:0;overflow:hidden;border-radius:16px;border:1px solid #b99a5c66;background:linear-gradient(160deg,#24383b,#14252b 72%);box-shadow:0 6px 18px #0005,inset 0 1px #fff2;animation:shopCardIn .25s ease both}
 .shop-item.market-card:hover{border-color:#f0d28b;background:linear-gradient(160deg,#304448,#172a30)}.shop-item.market-card.selected{border-color:#f2c56d;box-shadow:0 0 0 1px #e8bb5b55,0 8px 22px #0006}
 .market-art{position:relative;width:100%;height:112px;min-height:112px;border:0;border-radius:0;background:#203d43;overflow:hidden;box-shadow:none;color:inherit}.market-art svg{width:100%;height:100%;display:block}
+/* User-provided ECHO artwork atlas: 4 columns × 3 rows */
+.echo-art{display:block;position:absolute;inset:0;background-image:url('assets/echo-shop-art.webp');background-repeat:no-repeat;background-size:400% 300%;background-color:#06251f}
+.echo-art-house{background-position:0 0}.echo-art-farm{background-position:33.333% 0}.echo-art-storehouse{background-position:66.667% 0}.echo-art-workshop{background-position:100% 0}
+.echo-art-camp{background-position:0 50%}.echo-art-lantern{background-position:33.333% 50%}.echo-art-flowerbed{background-position:66.667% 50%}.echo-art-shrine{background-position:100% 50%}
+.echo-art-food{background-position:0 100%}.echo-art-wood{background-position:33.333% 100%}.echo-art-stone{background-position:66.667% 100%}.echo-art-gold{background-position:100% 100%}
+.market-art{background:#06251f}.market-art>.echo-art{inset:0}
+.echo-resource-art{position:relative;overflow:hidden;background-color:#06251f;border-color:#d8bf8240}
+.echo-resource-art .echo-art{inset:0}
+
 .market-owned{position:absolute;top:8px;inset-inline-start:8px;padding:4px 8px;border-radius:20px;border:1px solid #f1d28c77;background:#101b20d9;color:#ffe5a7;font-size:9px;font-weight:900;box-shadow:0 2px 8px #0006}
 .market-copy{padding:10px 11px 3px}.market-copy strong{font:700 15px Georgia,serif;color:#fff0d0;margin-bottom:5px}.market-copy small{font-size:10px;line-height:1.4;color:#b8c9c1;min-height:28px}
 .market-side{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding:8px 10px 10px;margin-top:auto}
@@ -888,14 +897,9 @@ function build(type,i){
  renderUI();save(true);toast(tr('{b} built.',{b:buildingNames[type]}));sfx('build');return true;
 }
 function shopArtwork(type){
- const shapes={
- house:'<path d="M56 82 120 31l64 51v42H56z" fill="#b87942" stroke="#f3d49a" stroke-width="4"/><path d="M45 84 120 23l75 61-8 9-67-54-67 54z" fill="#75432e" stroke="#e9bd78" stroke-width="4"/><path d="M105 91h30v33h-30z" fill="#46332c"/><path d="M68 92h23v21H68zM150 92h23v21h-23z" fill="#a9d8d0" stroke="#f6dfae" stroke-width="3"/><path d="M0 130q45-19 90 0t90 0 90 0v30H0z" fill="#315c48"/>',
- farm:'<path d="M25 119q45-20 90 0t90 0v35H25z" fill="#527e45"/><path d="M64 83h112v43H64z" fill="#b98248" stroke="#f0d39a" stroke-width="4"/><path d="M52 84 120 45l68 39z" fill="#7b4c32" stroke="#f0d39a" stroke-width="4"/><path d="M108 92h24v34h-24z" fill="#49352b"/><path d="M35 126q8-30 17 0m-4 0q8-36 17 0m128 0q8-32 17 0m-4 0q8-40 17 0" fill="none" stroke="#c8d77b" stroke-width="5" stroke-linecap="round"/>',
- store:'<path d="M48 72h144v75H48z" fill="#9b7048" stroke="#f2d49b" stroke-width="4"/><path d="M39 74 55 38h130l16 36z" fill="#bd8b51" stroke="#f2d49a" stroke-width="4"/><path d="M67 91h106v56H67z" fill="#60422f"/><path d="M82 102h76v45H82z" fill="#b88a55"/><path d="M92 112h56m-56 12h56" stroke="#f3d49a" stroke-width="5"/><path d="M0 150q60-22 120 0t120 0v10H0z" fill="#315c48"/>',
- workshop:'<path d="M45 79h150v69H45z" fill="#78604a" stroke="#e8c88c" stroke-width="4"/><path d="M34 80 120 34l86 46z" fill="#5c4030" stroke="#e8c88c" stroke-width="4"/><path d="M105 104h30v44h-30z" fill="#382e2b"/><path d="m75 63 14-13 13 13-13 13z" fill="#dcae5d"/><path d="M158 56v34m-12-22h24" stroke="#e8c88c" stroke-width="6" stroke-linecap="round"/><path d="M0 150q60-22 120 0t120 0v10H0z" fill="#315c48"/>',
- 'camp-upgrade':'<path d="M60 86 120 37l60 49v59H60z" fill="#8b6545" stroke="#f2d49a" stroke-width="4"/><path d="M48 88 120 29l72 59-9 10-63-51-63 51z" fill="#4d4a3e" stroke="#f2d49a" stroke-width="4"/><path d="M106 100h28v45h-28z" fill="#3c3028"/><path d="M120 16v30m-12-18h24" stroke="#f4c76f" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="16" r="9" fill="#ffe2a0"/>'
- };
- return '<svg viewBox="0 0 240 160" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky'+type+'" x2="0" y2="1"><stop stop-color="#28566a"/><stop offset="1" stop-color="#162c36"/></linearGradient><radialGradient id="sun'+type+'"><stop stop-color="#f8d78e" stop-opacity=".55"/><stop offset="1" stop-color="#f8d78e" stop-opacity="0"/></radialGradient></defs><rect width="240" height="160" fill="url(#sky'+type+')"/><circle cx="183" cy="34" r="48" fill="url(#sun'+type+')"/><circle cx="183" cy="34" r="13" fill="#f3d58f" opacity=".8"/><path d="M0 116 38 84l28 22 39-41 35 38 34-28 66 44v41H0z" fill="#294b4b" opacity=".8"/>'+(shapes[type]||shapes.house)+'<path d="M0 150q60-16 120 0t120 0v10H0z" fill="#142d2a" opacity=".8"/></svg>';
+ const map={house:'house',farm:'farm',store:'storehouse',workshop:'workshop','camp-upgrade':'camp'};
+ const key=map[type]||'house';
+ return '<span class="echo-art echo-art-'+key+'" role="img" aria-label="'+escapeHTML(tr(buildingNames[type]||'Camp upgrade'))+'"></span>';
 }
 function renderShop(){
  const shade=document.getElementById('shopShade');if(!shade)return;
@@ -1036,12 +1040,12 @@ function echoRenderResources(){
  const symbols={food:'✿',wood:'▤',stone:'◇'};
  for(const res of ['food','wood','stone']){
   const q=echoPrice(res),card=document.createElement('article');card.className='market-resource-card';
-  const art=document.createElement('div');art.className='resource-art';art.textContent=symbols[res];
+  const art=document.createElement('div');art.className='resource-art echo-resource-art';art.appendChild(Object.assign(document.createElement('span'),{className:'echo-art echo-art-'+res,role:'img','aria-label':tr(echoResourceName(res))}));
   const main=document.createElement('div');main.className='resource-main';
   const name=document.createElement('strong');name.textContent=tr(echoResourceName(res));
   const stock=document.createElement('div');stock.className='resource-stock';stock.textContent=tr('Your stock: {n}',{n:fd(state[res])});
   const prices=document.createElement('div');prices.className='resource-prices';
-  for(const [label,value] of [['Buy price',q.buy],['Sell price',q.sell]]){const span=document.createElement('span');span.textContent=tr(label)+' ';const b=document.createElement('b');b.textContent=fd(value);span.appendChild(b);prices.appendChild(span)}
+  for(const [label,value] of [['Buy price',q.buy],['Sell price',q.sell]]){const span=document.createElement('span');span.textContent=tr(label)+' ◈ ';const b=document.createElement('b');b.textContent=fd(value);span.appendChild(b);prices.appendChild(span)}
   main.append(name,stock,prices);const actions=document.createElement('div');actions.className='market-actions';
   for(const mode of ['buy','sell'])for(const qty of [5,10]){
    const p=echoTradeCheck(mode,res,qty,state),button=document.createElement('button');button.type='button';button.className='market-action '+mode;button.dataset.marketAction='trade';button.dataset.mode=mode;button.dataset.resource=res;button.dataset.amount=qty;button.textContent=tr(mode==='buy'?'Buy {n}':'Sell {n}',{n:fd(qty)});button.disabled=!p.ok;actions.appendChild(button);
@@ -1056,12 +1060,12 @@ function echoRenderDecorations(){
  const target=document.createElement('div');target.className='decoration-target';target.textContent=echoDecorationValid(state.selected)?tr('Select an empty meadow, then choose a decoration.'):tr('Choose an empty meadow');items.appendChild(target);
  for(const [type,item] of Object.entries(ECHO_DECOR)){
   const card=document.createElement('article');card.className='shop-item market-card';
-  const art=document.createElement('div');art.className='shop-art market-art';art.innerHTML='<div class="resource-art">'+item.icon+'</div>';
+  const art=document.createElement('div');art.className='shop-art market-art';art.appendChild(Object.assign(document.createElement('span'),{className:'echo-art echo-art-'+type,role:'img','aria-label':tr(item.name)}));
   const copy=document.createElement('div');copy.className='shop-copy market-copy';
   const name=document.createElement('strong');name.textContent=tr(item.name);const desc=document.createElement('small');desc.textContent=tr(item.desc);copy.append(name,desc);
   const side=document.createElement('div');side.className='shop-side market-side';
   const price=document.createElement('div');price.className='shop-cost market-cost';price.textContent=fd(item.price)+' ◈';
-  const button=document.createElement('button');button.type='button';button.className='shop-buy market-buy';button.dataset.marketAction='decoration';button.dataset.type=type;button.textContent=tr('Place decoration');button.disabled=!echoDecorationValid(state.selected)||state.gold<item.price;
+  const button=document.createElement('button');button.type='button';button.className='shop-buy market-buy';button.dataset.marketAction='decoration';button.dataset.type=type;button.textContent=tr(state.gold<item.price?'Not enough gold':echoDecorationValid(state.selected)?'Place decoration':'Select land');button.disabled=state.gold<item.price;
   side.append(price,button);card.append(art,copy,side);items.appendChild(card);
  }
  document.getElementById('shopFootnote').textContent=tr('Decorations lift hope at the end of the day.');
