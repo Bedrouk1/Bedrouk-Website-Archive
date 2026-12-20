@@ -32,7 +32,7 @@ BEDROUK is a multi-section digital technology platform for learning, AI experime
 - 📱 Responsive layouts for desktop, tablet, and mobile
 - 🪐 Custom vector artwork for the hero and profile sections
 - ✨ Lightweight scroll reveals, navigation feedback, and reduced-glow mode
-- 🧩 Dedicated project showcase for AURA Agent, ECHO: The Last Civilization, and Macro Studio
+- 🧩 Dedicated project showcase for OpenFront, AURA Agent, and Macro Studio
 - 🧰 Browser-based Tools deck: text analysis, case conversion, JSON formatting, Base64/URL conversion, and whitespace cleanup
 - 🧪 AI Lab with a local prompt blueprint builder
 - 🌐 Dedicated Community and About pages
@@ -100,7 +100,7 @@ BEDROUK یک پلتفرم مستقل فناوری برای آموزش، آزما
 - 📱 سازگار با موبایل، تبلت و دسکتاپ
 - 🪐 تصویرسازی‌های برداری اختصاصی برای بخش اصلی و پروفایل
 - ✨ انیمیشن‌های سبک، منوی موبایل و حالت کاهش نورهای تزئینی
-- 🧩 صفحه مستقل پروژه‌های AURA Agent، ECHO و Macro Studio
+- 🧩 صفحه مستقل پروژه‌های OpenFront، AURA Agent و Macro Studio
 - 🧰 ابزارهای آنلاین برای تحلیل متن، قالب‌بندی JSON، تبدیل Base64 و URL و پاک‌سازی فاصله‌ها
 - 🧪 آزمایشگاه AI با سازنده تعاملی پرامپت
 - 🌐 صفحه‌های مستقل Community و About
